@@ -2,6 +2,8 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { TrendingUp, DollarSign, ShoppingCart, Package } from "lucide-react"
+import { SalesChart } from "@/components/shared/charts/sales-chart"
+import { RevenueChart } from "@/components/shared/charts/revenue-chart"
 
 const kpis = [
   {
@@ -64,17 +66,42 @@ export default function StatsPage() {
         ))}
       </div>
 
-      {/* Chart Placeholder */}
-      <Card>
-        <CardHeader>
-          <CardTitle>مبيعات آخر 30 يوم</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="h-64 bg-muted rounded-lg flex items-center justify-center">
-            <p className="text-muted-foreground">رسم بياني للمبيعات (قريباً)</p>
-          </div>
-        </CardContent>
-      </Card>
+      {/* Charts */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle>اتجاه المبيعات (آخر 6 شهور)</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <SalesChart
+              data={[
+                { name: "يناير", sales: 12, revenue: 1450 },
+                { name: "فبراير", sales: 18, revenue: 2100 },
+                { name: "مارس", sales: 22, revenue: 2650 },
+                { name: "أبريل", sales: 19, revenue: 2300 },
+                { name: "مايو", sales: 25, revenue: 3050 },
+                { name: "يونيو", sales: 28, revenue: 3400 },
+              ]}
+            />
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>الأرباح حسب الفئة</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <RevenueChart
+              data={[
+                { category: "تيشيرتات", revenue: 4140, profit: 620 },
+                { category: "هوديز", revenue: 2980, profit: 480 },
+                { category: "حقائب", revenue: 1820, profit: 260 },
+                { category: "إكسسوارات", revenue: 860, profit: 120 },
+              ]}
+            />
+          </CardContent>
+        </Card>
+      </div>
 
       {/* Top Products */}
       <Card>

@@ -101,14 +101,14 @@ export function RegisterForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       {error && (
-        <Alert variant="destructive">
-          <AlertDescription>{error}</AlertDescription>
+        <Alert variant="destructive" className="border-red-200 bg-red-50 dark:border-red-800 dark:bg-red-950">
+          <AlertDescription className="text-red-800 dark:text-red-200">{error}</AlertDescription>
         </Alert>
       )}
 
-      <div className="space-y-4">
-        <div className="space-y-2">
-          <Label htmlFor="name">الاسم *</Label>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="space-y-3">
+          <Label htmlFor="name" className="text-sm font-semibold text-foreground">الاسم *</Label>
           <Input
             id="name"
             name="name"
@@ -117,11 +117,12 @@ export function RegisterForm() {
             onChange={handleChange}
             required
             disabled={isLoading}
+            className="h-12 text-base border-2 transition-all duration-200 focus:border-primary focus:ring-2 focus:ring-primary/20 hover:border-muted-foreground/50"
           />
         </div>
 
-        <div className="space-y-2">
-          <Label htmlFor="email">البريد الإلكتروني *</Label>
+        <div className="space-y-3">
+          <Label htmlFor="email" className="text-sm font-semibold text-foreground">البريد الإلكتروني *</Label>
           <Input
             id="email"
             name="email"
@@ -131,11 +132,14 @@ export function RegisterForm() {
             onChange={handleChange}
             required
             disabled={isLoading}
+            className="h-12 text-base border-2 transition-all duration-200 focus:border-primary focus:ring-2 focus:ring-primary/20 hover:border-muted-foreground/50"
           />
         </div>
+      </div>
 
-        <div className="space-y-2">
-          <Label htmlFor="phone">رقم الموبايل *</Label>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="space-y-3">
+          <Label htmlFor="phone" className="text-sm font-semibold text-foreground">رقم الموبايل *</Label>
           <Input
             id="phone"
             name="phone"
@@ -144,12 +148,13 @@ export function RegisterForm() {
             onChange={handleChange}
             required
             disabled={isLoading}
+            className="h-12 text-base border-2 transition-all duration-200 focus:border-primary focus:ring-2 focus:ring-primary/20 hover:border-muted-foreground/50"
           />
           <p className="text-xs text-muted-foreground">لازم يبدأ بـ 01 ويكون 11 رقم</p>
         </div>
 
-        <div className="space-y-2">
-          <Label htmlFor="brandName">اسم البراند (اختياري)</Label>
+        <div className="space-y-3">
+          <Label htmlFor="brandName" className="text-sm font-semibold text-foreground">اسم البراند (اختياري)</Label>
           <Input
             id="brandName"
             name="brandName"
@@ -157,98 +162,104 @@ export function RegisterForm() {
             value={formData.brandName}
             onChange={handleChange}
             disabled={isLoading}
+            className="h-12 text-base border-2 transition-all duration-200 focus:border-primary focus:ring-2 focus:ring-primary/20 hover:border-muted-foreground/50"
           />
         </div>
+      </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="space-y-2">
-            <Label htmlFor="password">كلمة السر *</Label>
-            <div className="relative">
-              <Input
-                id="password"
-                name="password"
-                type={showPassword ? "text" : "password"}
-                placeholder="8 حروف على الأقل"
-                value={formData.password}
-                onChange={handleChange}
-                required
-                disabled={isLoading}
-                className="pl-10"
-              />
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                className="absolute left-0 top-0 h-full px-3 py-2 hover:bg-transparent"
-                onClick={() => setShowPassword(!showPassword)}
-                disabled={isLoading}
-              >
-                {showPassword ? (
-                  <EyeOff className="h-4 w-4 text-muted-foreground" />
-                ) : (
-                  <Eye className="h-4 w-4 text-muted-foreground" />
-                )}
-              </Button>
-            </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="space-y-3">
+          <Label htmlFor="password" className="text-sm font-semibold text-foreground">كلمة السر *</Label>
+          <div className="relative">
+            <Input
+              id="password"
+              name="password"
+              type={showPassword ? "text" : "password"}
+              placeholder="8 حروف على الأقل"
+              value={formData.password}
+              onChange={handleChange}
+              required
+              disabled={isLoading}
+              className="h-12 pl-4 pr-12 text-base border-2 transition-all duration-200 focus:border-primary focus:ring-2 focus:ring-primary/20 hover:border-muted-foreground/50"
+            />
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              className="absolute left-2 top-1/2 -translate-y-1/2 h-8 w-8 p-0 hover:bg-muted/50 rounded-full"
+              onClick={() => setShowPassword(!showPassword)}
+              disabled={isLoading}
+            >
+              {showPassword ? (
+                <EyeOff className="h-4 w-4 text-muted-foreground hover:text-foreground transition-colors" />
+              ) : (
+                <Eye className="h-4 w-4 text-muted-foreground hover:text-foreground transition-colors" />
+              )}
+            </Button>
           </div>
+        </div>
 
-          <div className="space-y-2">
-            <Label htmlFor="confirmPassword">تأكيد كلمة السر *</Label>
-            <div className="relative">
-              <Input
-                id="confirmPassword"
-                name="confirmPassword"
-                type={showConfirmPassword ? "text" : "password"}
-                placeholder="أعد كتابة كلمة السر"
-                value={formData.confirmPassword}
-                onChange={handleChange}
-                required
-                disabled={isLoading}
-                className="pl-10"
-              />
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                className="absolute left-0 top-0 h-full px-3 py-2 hover:bg-transparent"
-                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                disabled={isLoading}
-              >
-                {showConfirmPassword ? (
-                  <EyeOff className="h-4 w-4 text-muted-foreground" />
-                ) : (
-                  <Eye className="h-4 w-4 text-muted-foreground" />
-                )}
-              </Button>
-            </div>
+        <div className="space-y-3">
+          <Label htmlFor="confirmPassword" className="text-sm font-semibold text-foreground">تأكيد كلمة السر *</Label>
+          <div className="relative">
+            <Input
+              id="confirmPassword"
+              name="confirmPassword"
+              type={showConfirmPassword ? "text" : "password"}
+              placeholder="أعد كتابة كلمة السر"
+              value={formData.confirmPassword}
+              onChange={handleChange}
+              required
+              disabled={isLoading}
+              className="h-12 pl-4 pr-12 text-base border-2 transition-all duration-200 focus:border-primary focus:ring-2 focus:ring-primary/20 hover:border-muted-foreground/50"
+            />
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              className="absolute left-2 top-1/2 -translate-y-1/2 h-8 w-8 p-0 hover:bg-muted/50 rounded-full"
+              onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+              disabled={isLoading}
+            >
+              {showConfirmPassword ? (
+                <EyeOff className="h-4 w-4 text-muted-foreground hover:text-foreground transition-colors" />
+              ) : (
+                <Eye className="h-4 w-4 text-muted-foreground hover:text-foreground transition-colors" />
+              )}
+            </Button>
           </div>
         </div>
       </div>
 
       {/* Terms and Conditions */}
-      <div className="flex items-center space-x-2 space-x-reverse">
+      <div className="flex items-start space-x-3 space-x-reverse">
         <Checkbox
           id="agreeToTerms"
           checked={formData.agreeToTerms}
           onCheckedChange={(checked) => setFormData((prev) => ({ ...prev, agreeToTerms: checked as boolean }))}
           disabled={isLoading}
+          className="mt-1"
         />
-        <Label htmlFor="agreeToTerms" className="text-sm">
+        <Label htmlFor="agreeToTerms" className="text-sm text-muted-foreground leading-relaxed">
           أوافق على{" "}
-          <a href="/terms" className="text-primary hover:underline" target="_blank" rel="noreferrer">
+          <a href="/terms" className="text-primary hover:text-primary/80 hover:underline font-medium transition-colors duration-200" target="_blank" rel="noreferrer">
             شروط الاستخدام
           </a>{" "}
           و{" "}
-          <a href="/privacy" className="text-primary hover:underline" target="_blank" rel="noreferrer">
+          <a href="/privacy" className="text-primary hover:text-primary/80 hover:underline font-medium transition-colors duration-200" target="_blank" rel="noreferrer">
             سياسة الخصوصية
           </a>
         </Label>
       </div>
 
-      <Button type="submit" className="w-full" disabled={isLoading || !formData.agreeToTerms}>
+      <Button 
+        type="submit" 
+        className="w-full h-12 text-base font-semibold bg-gradient-to-r from-primary to-primary/90 hover:from-primary/90 hover:to-primary text-primary-foreground shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5 disabled:transform-none disabled:opacity-50" 
+        disabled={isLoading || !formData.agreeToTerms}
+      >
         {isLoading ? (
           <>
-            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+            <Loader2 className="mr-2 h-5 w-5 animate-spin" />
             بيتم إنشاء الحساب...
           </>
         ) : (

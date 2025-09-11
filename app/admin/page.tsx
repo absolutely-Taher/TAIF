@@ -9,7 +9,7 @@ export default function AdminDashboard() {
     <div className="space-y-6">
       <div>
         <h1 className="font-heading text-2xl font-bold text-foreground">لوحة تحكم المدير</h1>
-        <p className="text-muted-foreground">نظرة شاملة على منصة طائف</p>
+        <p className="text-muted-foreground">نظرة شاملة على منصة طيف</p>
       </div>
 
       <AdminStats />

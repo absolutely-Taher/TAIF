@@ -12,6 +12,7 @@ const stockData = {
     colors: [
       {
         name: "أسود",
+        image: "/hoodie-front.jpg",
         sizes: {
           S: "متاح",
           M: "متاح",
@@ -22,6 +23,7 @@ const stockData = {
       },
       {
         name: "أبيض",
+        image: "/hoodie-side.jpg",
         sizes: {
           S: "متاح",
           M: "متاح",
@@ -36,12 +38,49 @@ const stockData = {
     colors: [
       {
         name: "أسود",
+        image: "/blue-cotton-shirt.png",
         sizes: {
           S: "متاح",
           M: "متاح",
           L: "متاح",
           XL: "متاح",
           XXL: "قليل",
+        },
+      },
+    ],
+  },
+  شنط: {
+    colors: [
+      {
+        name: "بني",
+        image: "/brown-leather-bag.jpg",
+        sizes: {
+          "مقاس واحد": "قليل",
+        },
+      },
+      {
+        name: "قماش",
+        image: "/simple-canvas-tote.png",
+        sizes: {
+          "مقاس واحد": "متاح",
+        },
+      },
+    ],
+  },
+  اكسسوارات: {
+    colors: [
+      {
+        name: "نظارة شمس",
+        image: "/stylish-sunglasses.png",
+        sizes: {
+          "مقاس واحد": "متاح",
+        },
+      },
+      {
+        name: "حقيبة صغيرة",
+        image: "/placeholder.jpg",
+        sizes: {
+          "مقاس واحد": "غير متاح",
         },
       },
     ],
@@ -91,15 +130,21 @@ export default function StockPage() {
           {stockData[selectedCategory as keyof typeof stockData].colors.map((colorData, index) => (
             <Card key={index}>
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <div
-                    className="w-4 h-4 rounded-full border"
-                    style={{
-                      backgroundColor:
-                        colorData.name === "أسود" ? "#000" : colorData.name === "أبيض" ? "#fff" : "#6B7280",
-                    }}
-                  />
-                  {colorData.name}
+                <CardTitle className="flex items-center gap-3">
+                  <span className="text-base font-semibold">{colorData.name}</span>
+                  <div className="ml-auto w-20 h-20 rounded-md overflow-hidden border bg-muted">
+                    {"image" in colorData && colorData.image ? (
+                      <img src={colorData.image as string} alt={colorData.name} className="w-full h-full object-cover" />
+                    ) : (
+                      <div
+                        className="w-full h-full"
+                        style={{
+                          backgroundColor:
+                            colorData.name === "أسود" ? "#000" : colorData.name === "أبيض" ? "#fff" : "#6B7280",
+                        }}
+                      />
+                    )}
+                  </div>
                 </CardTitle>
               </CardHeader>
               <CardContent>

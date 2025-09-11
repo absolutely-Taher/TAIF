@@ -152,7 +152,7 @@ export function TransactionHistory() {
                   }`}
                 >
                   {transaction.type === "credit" ? "+" : "-"}
-                  {transaction.amount.toLocaleString()} ر.س
+                  {transaction.amount.toLocaleString()} ج.م
                 </div>
               </div>
             </div>

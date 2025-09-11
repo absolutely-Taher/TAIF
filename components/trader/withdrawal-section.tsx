@@ -54,7 +54,7 @@ export function WithdrawalSection() {
     const amount = Number.parseFloat(withdrawalAmount)
 
     if (amount < minWithdrawal) {
-      alert(`الحد الأدنى للسحب هو ${minWithdrawal} ر.س`)
+      alert(`الحد الأدنى للسحب هو ${minWithdrawal} جنيه`)
       return
     }
 
@@ -92,9 +92,9 @@ export function WithdrawalSection() {
           <Alert>
             <AlertTriangle className="h-4 w-4" />
             <AlertDescription>
-              الرصيد المتاح للسحب: <strong>{availableBalance.toLocaleString()} ر.س</strong>
+              الرصيد المتاح للسحب: <strong>{availableBalance.toLocaleString()} جنيه</strong>
               <br />
-              الحد الأدنى للسحب: {minWithdrawal} ر.س
+              الحد الأدنى للسحب: {minWithdrawal} جنيه
             </AlertDescription>
           </Alert>
 
@@ -118,9 +118,9 @@ export function WithdrawalSection() {
                 <SelectValue placeholder="اختر طريقة السحب" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="bank_transfer">تحويل بنكي</SelectItem>
-                <SelectItem value="stc_pay">STC Pay</SelectItem>
-                <SelectItem value="bank_wallet">محفظة البنك</SelectItem>
+                <SelectItem value="vodafone_cash">فودافون كاش</SelectItem>
+                <SelectItem value="etisalat_cash">اتصالات كاش</SelectItem>
+                <SelectItem value="instapay">إنستا باي</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -134,9 +134,9 @@ export function WithdrawalSection() {
           </Button>
 
           <div className="text-xs text-muted-foreground space-y-1">
-            <p>• يتم معالجة طلبات السحب خلال 3-5 أيام عمل</p>
-            <p>• رسوم السحب: مجاني للمبالغ أكثر من 500 ر.س</p>
-            <p>• رسوم السحب: 10 ر.س للمبالغ أقل من 500 ر.س</p>
+            <p>• يتم معالجة طلبات السحب خلال 1-2 يوم عمل</p>
+            <p>• رسوم السحب: مجاني للمبالغ أكثر من 500 جنيه</p>
+            <p>• رسوم السحب: 10 جنيه للمبالغ أقل من 500 جنيه</p>
           </div>
         </CardContent>
       </Card>
@@ -173,7 +173,7 @@ export function WithdrawalSection() {
                   </div>
                   <div>
                     <div className="flex items-center space-x-2 space-x-reverse mb-1">
-                      <span className="font-medium">{request.amount.toLocaleString()} ر.س</span>
+                      <span className="font-medium">{request.amount.toLocaleString()} جنيه</span>
                       <Badge className={getWithdrawalStatusColor(request.status)}>{request.statusText}</Badge>
                     </div>
                     <div className="text-sm text-muted-foreground">

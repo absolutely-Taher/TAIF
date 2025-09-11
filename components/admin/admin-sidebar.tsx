@@ -4,6 +4,7 @@ import { useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
+import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { SITE_CONFIG } from "@/lib/constants"
 import {
@@ -35,6 +36,17 @@ const navigation = [
 export function AdminSidebar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const pathname = usePathname()
+  const router = useRouter()
+
+  const handleLogout = () => {
+    try {
+      if (typeof window !== "undefined") {
+        localStorage.removeItem("taif_session")
+      }
+    } finally {
+      router.push("/auth/login")
+    }
+  }
 
   return (
     <>
@@ -107,7 +119,7 @@ export function AdminSidebar() {
                 <p className="text-xs text-muted-foreground truncate">صلاحيات كاملة</p>
               </div>
             </div>
-            <Button variant="ghost" size="sm" className="w-full justify-start text-muted-foreground">
+            <Button variant="ghost" size="sm" className="w-full justify-start text-muted-foreground" onClick={handleLogout}>
               <LogOut className="ml-2 h-4 w-4" />
               تسجيل الخروج
             </Button>

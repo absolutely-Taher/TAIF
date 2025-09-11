@@ -40,6 +40,7 @@ const sizeChart = [
 ]
 
 export default function ProductDetailPage() {
+  // In a real app, we'd read the [id] param and fetch. For now, ensure navigation works.
   const [selectedImage, setSelectedImage] = useState(0)
   const [selectedColor, setSelectedColor] = useState(product.colors[0])
   const [selectedSize, setSelectedSize] = useState(product.sizes[1])

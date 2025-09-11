@@ -1,9 +1,25 @@
+"use client"
+
 import { WalletBalance } from "@/components/trader/wallet-balance"
 import { WalletStats } from "@/components/trader/wallet-stats"
 import { TransactionHistory } from "@/components/trader/transaction-history"
 import { WithdrawalSection } from "@/components/trader/withdrawal-section"
+import { DisabledActionOverlay } from "@/components/shared/disabled-action-overlay"
+import { useEffect, useState } from "react"
 
 export default function TraderWalletPage() {
+  const [isPending, setIsPending] = useState(false)
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const raw = localStorage.getItem("taif_session")
+      if (raw) {
+        try {
+          const s = JSON.parse(raw)
+          setIsPending(s?.role === "trader" && s?.status === "pending")
+        } catch {}
+      }
+    }
+  }, [])
   return (
     <div className="space-y-6">
       <div>
@@ -18,7 +34,9 @@ export default function TraderWalletPage() {
         </div>
         <div className="space-y-6">
           <WalletStats />
-          <WithdrawalSection />
+          <DisabledActionOverlay disabled={isPending}>
+            <WithdrawalSection />
+          </DisabledActionOverlay>
         </div>
       </div>
     </div>

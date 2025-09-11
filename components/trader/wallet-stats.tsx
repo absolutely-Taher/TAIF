@@ -4,7 +4,7 @@ import { BarChart3, Calendar, TrendingUp, CreditCard } from "lucide-react"
 const stats = [
   {
     title: "إيرادات هذا الشهر",
-    value: "8,450 ر.س",
+    value: "8,450 ج.م",
     change: "+18.2%",
     icon: TrendingUp,
     color: "text-green-600",
@@ -12,7 +12,7 @@ const stats = [
   },
   {
     title: "متوسط الإيرادات اليومية",
-    value: "285 ر.س",
+    value: "285 ج.م",
     change: "+5.1%",
     icon: Calendar,
     color: "text-blue-600",
@@ -28,7 +28,7 @@ const stats = [
   },
   {
     title: "أعلى إيراد يومي",
-    value: "1,250 ر.س",
+    value: "1,250 ج.م",
     change: "15 يناير 2024",
     icon: BarChart3,
     color: "text-orange-600",

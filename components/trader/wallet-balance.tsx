@@ -28,7 +28,7 @@ export function WalletBalance() {
           {/* Available Balance */}
           <div className="text-center p-6 bg-primary/5 rounded-lg border border-primary/20">
             <div className="text-3xl font-bold font-heading text-primary mb-2">
-              {balanceData.available.toLocaleString()} ر.س
+              {balanceData.available.toLocaleString()} ج.م
             </div>
             <div className="text-sm text-muted-foreground mb-1">الرصيد المتاح</div>
             <div className="text-xs text-muted-foreground">متاح للسحب فوراً</div>
@@ -37,7 +37,7 @@ export function WalletBalance() {
           {/* Pending Balance */}
           <div className="text-center p-6 bg-orange-50 dark:bg-orange-950 rounded-lg border border-orange-200 dark:border-orange-800">
             <div className="text-3xl font-bold font-heading text-orange-600 mb-2">
-              {balanceData.pending.toLocaleString()} ر.س
+              {balanceData.pending.toLocaleString()} ج.م
             </div>
             <div className="text-sm text-muted-foreground mb-1">في الانتظار</div>
             <div className="text-xs text-muted-foreground">سيتم إضافته خلال 3-5 أيام</div>
@@ -46,7 +46,7 @@ export function WalletBalance() {
           {/* Total Balance */}
           <div className="text-center p-6 bg-muted/30 rounded-lg">
             <div className="text-3xl font-bold font-heading text-foreground mb-2">
-              {balanceData.total.toLocaleString()} ر.س
+              {balanceData.total.toLocaleString()} ج.م
             </div>
             <div className="text-sm text-muted-foreground mb-1">إجمالي الرصيد</div>
             <div className="flex items-center justify-center text-xs">
@@ -64,7 +64,7 @@ export function WalletBalance() {
 
         <div className="mt-6 flex items-center justify-between text-sm text-muted-foreground">
           <span>آخر تحديث: {balanceData.lastUpdated}</span>
-          <span>العملة: ريال سعودي (SAR)</span>
+          <span>العملة: الجنيه المصري (EGP)</span>
         </div>
       </CardContent>
     </Card>

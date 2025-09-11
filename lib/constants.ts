@@ -1,12 +1,12 @@
 export const SITE_CONFIG = {
   name: "TAIF",
-  nameAr: "طائف",
+  nameAr: "طيف",
   description: "منصة التجارة الإلكترونية للتجار المستقلين",
   url: process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
   supportedLanguages: ["ar", "en"],
   defaultLanguage: "ar",
-  currency: "SAR",
-  currencySymbol: "ر.س",
+  currency: "EGP",
+  currencySymbol: "ج.م",
 }
 
 export const USER_ROLES = {

@@ -77,10 +77,10 @@
 }
 
 @theme inline {
-  /* Updated font variables for Arabic fonts */
-  --font-sans: var(--font-cairo);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-tajawal);
+  /* Updated font variables for Arabic fonts with fallbacks */
+  --font-sans: var(--font-cairo), "Cairo", "Segoe UI", "Tahoma", "Arial", sans-serif;
+  --font-mono: var(--font-geist-mono), "Consolas", "Monaco", "Courier New", monospace;
+  --font-heading: var(--font-tajawal), "Tajawal", "Segoe UI", "Tahoma", "Arial", sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -136,8 +136,35 @@
     font-family: var(--font-heading);
   }
 
+  /* Font loading optimization */
+  .font-sans {
+    font-family: var(--font-sans);
+  }
+
+  /* Fallback fonts for better loading */
+  @font-face {
+    font-family: 'Cairo Fallback';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: local('Segoe UI'), local('Tahoma'), local('Arial');
+  }
+
+  @font-face {
+    font-family: 'Tajawal Fallback';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: local('Segoe UI'), local('Tahoma'), local('Arial');
+  }
+
   /* Arabic number styling */
   .arabic-numbers {
     font-variant-numeric: normal;
+  }
+
+  /* Font loading state */
+  .font-loading {
+    font-family: 'Segoe UI', 'Tahoma', 'Arial', sans-serif;
   }
 }

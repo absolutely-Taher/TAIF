@@ -2,7 +2,7 @@
 
 import type React from "react"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -48,16 +48,60 @@ const designHistory = [
   },
 ]
 
+type DesignItem = {
+  id: string
+  name: string
+  status: "مقبول" | "معلق" | "مرفوض"
+  date: string
+  preview?: string
+  feedback?: string
+}
+
 export default function BrandStudioPage() {
   const [designData, setDesignData] = useState({
     text: "",
-    logo: null as File | null,
+    logo: null as string | null,
+    image: null as string | null,
     selectedColors: [] as string[],
     notes: "",
   })
 
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitSuccess, setSubmitSuccess] = useState(false)
+  const [history, setHistory] = useState<DesignItem[]>([])
+  const [editingId, setEditingId] = useState<string | null>(null)
+  const [editingName, setEditingName] = useState<string>("")
+  const [editingStatus, setEditingStatus] = useState<DesignItem["status"]>("معلق")
+
+  const fileToDataUrl = (file: File): Promise<string> =>
+    new Promise((resolve, reject) => {
+      const reader = new FileReader()
+      reader.onload = () => resolve(String(reader.result))
+      reader.onerror = reject
+      reader.readAsDataURL(file)
+    })
+
+  useEffect(() => {
+    if (typeof window === "undefined") return
+    const raw = localStorage.getItem("taif_trader_designs")
+    if (raw) {
+      try {
+        const parsed = JSON.parse(raw)
+        if (Array.isArray(parsed)) setHistory(parsed)
+      } catch {}
+    } else {
+      const seed: DesignItem[] = designHistory.map((d) => ({ ...d, id: String(d.id) })) as any
+      setHistory(seed)
+      localStorage.setItem("taif_trader_designs", JSON.stringify(seed))
+    }
+  }, [])
+
+  const persistHistory = (next: DesignItem[]) => {
+    setHistory(next)
+    if (typeof window !== "undefined") {
+      localStorage.setItem("taif_trader_designs", JSON.stringify(next))
+    }
+  }
 
   const handleColorToggle = (colorHex: string) => {
     setDesignData((prev) => ({
@@ -68,10 +112,19 @@ export default function BrandStudioPage() {
     }))
   }
 
-  const handleLogoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleLogoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
     if (file) {
-      setDesignData((prev) => ({ ...prev, logo: file }))
+      const dataUrl = await fileToDataUrl(file)
+      setDesignData((prev) => ({ ...prev, logo: dataUrl }))
+    }
+  }
+
+  const handleDesignImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (file) {
+      const dataUrl = await fileToDataUrl(file)
+      setDesignData((prev) => ({ ...prev, image: dataUrl }))
     }
   }
 
@@ -79,12 +132,20 @@ export default function BrandStudioPage() {
     e.preventDefault()
     setIsSubmitting(true)
 
-    // Simulate API call
     setTimeout(() => {
+      const newItem: DesignItem = {
+        id: String(Date.now()),
+        name: designData.text || "تصميم جديد",
+        status: "معلق",
+        date: new Date().toLocaleDateString("ar-EG"),
+        preview: designData.image || designData.logo || undefined,
+      }
+      const next = [newItem, ...history]
+      persistHistory(next)
       setSubmitSuccess(true)
       setIsSubmitting(false)
-      setDesignData({ text: "", logo: null, selectedColors: [], notes: "" })
-    }, 2000)
+      setDesignData({ text: "", logo: null, image: null, selectedColors: [], notes: "" })
+    }, 1200)
   }
 
   const getStatusColor = (status: string) => {
@@ -160,8 +221,23 @@ export default function BrandStudioPage() {
                   <label htmlFor="logo-upload" className="cursor-pointer">
                     <Upload className="h-8 w-8 text-muted-foreground mx-auto mb-2" />
                     <p className="text-sm text-muted-foreground">
-                      {designData.logo ? designData.logo.name : "اضغط لرفع اللوجو"}
+                      {designData.logo ? "تم رفع اللوجو" : "اضغط لرفع اللوجو"}
                     </p>
+                  </label>
+                </div>
+              </div>
+
+              {/* Design Image Upload */}
+              <div className="space-y-2">
+                <Label className="flex items-center gap-2">
+                  <Upload className="h-4 w-4" />
+                  رفع صورة التصميم (اختياري)
+                </Label>
+                <div className="border-2 border-dashed border-muted-foreground/25 rounded-lg p-6 text-center">
+                  <input type="file" accept="image/*" onChange={handleDesignImageUpload} className="hidden" id="design-upload" />
+                  <label htmlFor="design-upload" className="cursor-pointer">
+                    <Upload className="h-8 w-8 text-muted-foreground mx-auto mb-2" />
+                    <p className="text-sm text-muted-foreground">{designData.image ? "تم رفع صورة التصميم" : "اضغط لرفع صورة"}</p>
                   </label>
                 </div>
               </div>
@@ -230,28 +306,27 @@ export default function BrandStudioPage() {
           </CardHeader>
           <CardContent>
             <div className="aspect-square bg-muted rounded-lg flex items-center justify-center relative overflow-hidden">
-              {/* Hoodie Mock */}
-              <div className="w-48 h-48 bg-gray-800 rounded-lg relative">
-                <div className="absolute inset-4 bg-gray-700 rounded-lg flex items-center justify-center">
-                  {designData.text && (
-                    <div
-                      className="text-center font-bold text-lg"
-                      style={{
-                        color: designData.selectedColors[0] || "#FFFFFF",
-                      }}
-                    >
-                      {designData.text}
+              <div className="w-full h-full flex items-center justify-center relative">
+                {designData.image ? (
+                  <img src={designData.image} alt="design" className="max-h-full max-w-full object-contain" />
+                ) : (
+                  <div className="w-48 h-48 bg-gray-800 rounded-lg relative">
+                    <div className="absolute inset-4 bg-gray-700 rounded-lg flex items-center justify-center">
+                      {designData.text && (
+                        <div
+                          className="text-center font-bold text-lg"
+                          style={{ color: designData.selectedColors[0] || "#FFFFFF" }}
+                        >
+                          {designData.text}
+                        </div>
+                      )}
+                      {designData.logo && <img src={designData.logo} alt="logo" className="w-16 h-16 rounded-lg object-contain" />}
+                      {!designData.text && !designData.logo && (
+                        <span className="text-gray-400 text-sm">معاينة التصميم</span>
+                      )}
                     </div>
-                  )}
-                  {designData.logo && (
-                    <div className="w-16 h-16 bg-white/20 rounded-lg flex items-center justify-center">
-                      <span className="text-xs text-white">لوجو</span>
-                    </div>
-                  )}
-                  {!designData.text && !designData.logo && (
-                    <span className="text-gray-400 text-sm">معاينة التصميم</span>
-                  )}
-                </div>
+                  </div>
+                )}
               </div>
             </div>
             <p className="text-sm text-muted-foreground text-center mt-4">هذه معاينة تقريبية للتصميم على الهودي</p>
@@ -265,26 +340,77 @@ export default function BrandStudioPage() {
           <CardTitle>تاريخ التصميمات</CardTitle>
         </CardHeader>
         <CardContent>
-          {designHistory.length > 0 ? (
+          {history.length > 0 ? (
             <div className="space-y-4">
-              {designHistory.map((design) => (
+              {history.map((design) => (
                 <div key={design.id} className="flex items-center gap-4 p-4 border rounded-lg">
                   <div className="w-16 h-16 bg-muted rounded-lg overflow-hidden">
-                    <img
-                      src={design.preview || "/placeholder.svg"}
-                      alt={design.name}
-                      className="w-full h-full object-cover"
-                    />
+                    <img src={design.preview || "/placeholder.svg"} alt={design.name} className="w-full h-full object-cover" />
                   </div>
                   <div className="flex-1">
-                    <h4 className="font-semibold">{design.name}</h4>
-                    <p className="text-sm text-muted-foreground">{design.date}</p>
-                    {design.feedback && <p className="text-sm text-red-600 mt-1">{design.feedback}</p>}
+                    {editingId === design.id ? (
+                      <div className="flex flex-col sm:flex-row gap-2 sm:items-center">
+                        <Input value={editingName} onChange={(e) => setEditingName(e.target.value)} className="sm:w-64" />
+                        <select
+                          className="border rounded-md px-2 py-1 text-sm"
+                          value={editingStatus}
+                          onChange={(e) => setEditingStatus(e.target.value as DesignItem["status"]) }
+                        >
+                          <option value="مقبول">مقبول</option>
+                          <option value="معلق">معلق</option>
+                          <option value="مرفوض">مرفوض</option>
+                        </select>
+                        <label className="text-sm cursor-pointer">
+                          <input
+                            type="file"
+                            accept="image/*"
+                            className="hidden"
+                            onChange={async (ev) => {
+                              const file = ev.target.files?.[0]
+                              if (!file) return
+                              const dataUrl = await fileToDataUrl(file)
+                              const next = history.map((d) => (d.id === design.id ? { ...d, preview: dataUrl } : d))
+                              persistHistory(next)
+                            }}
+                          />
+                          <span className="underline">استبدال الصورة</span>
+                        </label>
+                        <div className="flex gap-2 mt-2 sm:mt-0">
+                          <Button
+                            size="sm"
+                            onClick={() => {
+                              const next = history.map((d) => (d.id === design.id ? { ...d, name: editingName, status: editingStatus } : d))
+                              persistHistory(next)
+                              setEditingId(null)
+                            }}
+                          >
+                            حفظ
+                          </Button>
+                          <Button size="sm" variant="outline" onClick={() => setEditingId(null)}>
+                            إلغاء
+                          </Button>
+                        </div>
+                      </div>
+                    ) : (
+                      <>
+                        <h4 className="font-semibold">{design.name}</h4>
+                        <p className="text-sm text-muted-foreground">{design.date}</p>
+                        {design.feedback && <p className="text-sm text-red-600 mt-1">{design.feedback}</p>}
+                      </>
+                    )}
                   </div>
-                  <Badge className={`${getStatusColor(design.status)} flex items-center gap-1`}>
-                    {getStatusIcon(design.status)}
-                    {design.status}
-                  </Badge>
+                  <div className="flex items-center gap-2">
+                    <Badge className={`${getStatusColor(design.status)} flex items-center gap-1`}>
+                      {getStatusIcon(design.status)}
+                      {design.status}
+                    </Badge>
+                    {editingId !== design.id ? (
+                      <>
+                        <Button size="sm" variant="outline" onClick={() => { setEditingId(design.id); setEditingName(design.name); setEditingStatus(design.status) }}>تعديل</Button>
+                        <Button size="sm" variant="destructive" onClick={() => persistHistory(history.filter((d) => d.id !== design.id))}>حذف</Button>
+                      </>
+                    ) : null}
+                  </div>
                 </div>
               ))}
             </div>

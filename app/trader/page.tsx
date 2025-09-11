@@ -11,27 +11,33 @@ import { Plus, Package, AlertTriangle } from "lucide-react"
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
+import { ApprovalBanner } from "@/components/shared/approval-banner"
 
 export default function TraderDashboard() {
   const searchParams = useSearchParams()
   const [isPending, setIsPending] = useState(false)
 
   useEffect(() => {
-    // Check if trader account is pending
+    // Check pending from URL or session
     const state = searchParams.get("state")
-    setIsPending(state === "pending")
+    if (state === "pending") {
+      setIsPending(true)
+      return
+    }
+    if (typeof window !== "undefined") {
+      const raw = localStorage.getItem("taif_session")
+      if (raw) {
+        try {
+          const s = JSON.parse(raw)
+          setIsPending(s?.role === "trader" && s?.status === "pending")
+        } catch {}
+      }
+    }
   }, [searchParams])
 
   return (
     <div className="space-y-6" dir="auto">
-      {isPending && (
-        <Alert className="border-yellow-200 bg-yellow-50 dark:bg-yellow-950 dark:border-yellow-800">
-          <AlertTriangle className="h-4 w-4 text-yellow-600" />
-          <AlertDescription className="text-yellow-800 dark:text-yellow-200">
-            حسابك معلّق لحين موافقة الإدارة. هتقدر تتصفح المنتجات بس مش هتقدر تبيع لحد ما يتم الموافقة على حسابك.
-          </AlertDescription>
-        </Alert>
-      )}
+      {isPending && <ApprovalBanner />}
 
       <div>
         <h1 className="font-heading text-2xl font-bold text-foreground">لوحة التحكم</h1>
